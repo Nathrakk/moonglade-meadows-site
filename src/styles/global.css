@@ -354,26 +354,20 @@ nav a:hover,nav a[aria-current] {
   overflow: hidden;
   background: var(--teal);
 }
-.card-image img {
-  position: absolute;
-  width: 220%;
-  max-width: none;
-  height: 230%;
-  object-fit: cover;
-  right: 0;
+.card-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #e1e7dc;
+  color: var(--teal);
+  font-size: .875rem;
+  line-height: 1.4;
 }
-.card-image.pair img {
-  right: -25%;
-}
-.card-image.portrait img {
-  right: -8%;
-  width: 280%;
-  height: 280%;
-}
-.card-image.lamb img {
-  right: 0;
-  width: 290%;
-  height: 290%;
+.card-placeholder svg {
+  width: 32px;
+  height: 32px;
 }
 .card-body {
   position: relative;
@@ -726,12 +720,6 @@ nav a:hover,nav a[aria-current] {
 }
 .about .button:focus-visible {
   outline-color: var(--ink); }
-.card-image img {
-  bottom: -55%; }
-.card-image.portrait img {
-  bottom: -85%; }
-.card-image.lamb img {
-  bottom: -50%; }
 
 /* Size the artwork to the hero's content, including wrapped tablet copy. */
 .hero-image {
@@ -827,8 +815,6 @@ nav a:hover,nav a[aria-current] {
   padding: 0;
   background: none; }
 }
-
-.card-image.lamb img { object-position: right center; }
 @media (min-width: 961px) and (max-width: 1200px) {
   .hero h1 { white-space: normal; }
   .hero::before { background: linear-gradient(90deg, #021e28bb, #021e2880 50%, transparent 85%); }
