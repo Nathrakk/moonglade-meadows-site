@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/moonglade-meadows-logo.png';
+---
+<header class="site-header shell">
+  <a class="brand" href="#home" aria-label="Moonglade Meadows home">
+    <Image src={logo} width={280} height={280} format="webp" alt="Moonglade Meadows Mini Farm, established 2022" loading="eager" />
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>Menu <span aria-hidden="true">☰</span></button>
+  <nav id="primary-navigation" aria-label="Main navigation">
+    <a href="#home" aria-current="page">Home</a>
+    <a href="#about">About</a>
+    <a href="#our-sheep">Our Sheep</a>
+    <a href="#visit">Visit</a>
+    <span class="nav-unavailable" aria-disabled="true">Contact <span class="sr-only">— not available yet</span></span>
+  </nav>
+  <button class="button header-booking" type="button" disabled aria-describedby="review-availability">Book an Appointment</button>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const navigation = document.querySelector<HTMLElement>('#primary-navigation');
+  if (toggle && navigation) {
+    toggle.hidden = false;
+    navigation.dataset.enhanced = 'true';
+    const close = () => { toggle.setAttribute('aria-expanded', 'false'); navigation.dataset.open = 'false'; };
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      navigation.dataset.open = String(open);
+    });
+    navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { close(); toggle.focus(); }
+    });
+    window.matchMedia('(min-width: 761px)').addEventListener('change', close);
+  }
+</script>

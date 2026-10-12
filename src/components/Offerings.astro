@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/images/hero-moonglade-sheep-v2.png';
+import Icon from './Icon.astro';
+const offerings = [
+  { title: 'Farm Visits', text: 'Meet our flock, enjoy the scenery, and experience the charm of Babydoll sheep up close.', position: 'adult' },
+  { title: 'Educational Visits', text: 'Hands-on learning for individuals, families, homeschool groups, and schools.', position: 'pair' },
+  { title: 'Private Appointments', text: 'A more personal, one-on-one experience with our sheep at a scheduled time.', position: 'portrait' },
+  { title: 'Lamb Waitlist', text: 'Join our waitlist to be considered for future lambs from our Southdown Babydoll flock.', position: 'lamb' },
+];
+---
+<section class="offerings" id="visit" aria-labelledby="offerings-title">
+  <div class="shell offerings-grid">
+    <div class="offerings-intro">
+      <p class="eyebrow">What We Offer</p>
+      <h2 id="offerings-title">Come Meet Our Flock</h2>
+      <p>From relaxed farm visits to educational programs, we offer meaningful ways to connect with our Southdown Babydoll sheep.</p>
+    </div>
+    <div class="offering-cards">
+      {offerings.map(({ title, text, position }) => <article class="offering-card">
+        <div class:list={['card-image', position]}>
+          <Image src={hero} width={1000} format="webp" alt="Southdown Babydoll sheep nestled in a moonlit meadow" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <button class="card-action" type="button" disabled aria-label={`${title} — not available yet`} aria-describedby="review-availability"><Icon name="arrow" /></button>
+        </div>
+      </article>)}
+    </div>
+  </div>
+</section>
