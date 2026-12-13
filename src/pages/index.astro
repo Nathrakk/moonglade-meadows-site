@@ -6,7 +6,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import Offerings from '../components/Offerings.astro';
 import Icon from '../components/Icon.astro';
 const values = [
-  { icon: 'leaf' as const, title: 'Heritage Breed Focus', text: 'We are dedicated exclusively to Southdown Babydoll sheep and the preservation of this remarkable breed.' },
+  { icon: 'party' as const, title: 'Special Events', text: 'Our adorable Babydoll sheep make unforgettable guests at birthday parties, weddings, baby showers, family gatherings, and other special occasions.' },
   { icon: 'heart' as const, title: 'Gentle, Hands-On Care', text: 'Our sheep are raised with patience, kindness, and daily hands-on interaction, helping them thrive and build trust with people.' },
   { icon: 'trees' as const, title: 'Peaceful Farm Visits', text: 'Enjoy a calm, welcoming environment to meet our sheep, learn about the breed, and experience the simple beauty of farm life.' },
 ];
@@ -16,20 +16,18 @@ const values = [
     <SiteHeader />
     <main id="main-content" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
-        <Image class="hero-image" src={hero} widths={[780, 1440, 2103]} sizes="100vw" format="webp" alt="Three woolly Southdown Babydoll sheep in a wildflower meadow beneath a full moon, with evergreen trees and mountains beyond" loading="eager" fetchpriority="high" />
+        <Image class="hero-image" src={hero} widths={[780, 1440, 2103]} sizes="100vw" format="webp" alt="A full moon over a wildflower meadow, evergreen forest, and distant mountains beside a lake" loading="eager" fetchpriority="high" />
         <div class="hero-content shell">
           <div class="hero-copy">
             <p class="eyebrow">Southdown Babydoll Sheep</p>
             <h1 id="hero-title">Moonglade Meadows</h1>
-            <p class="hero-tagline">Babydoll sheep. Brighter days.</p>
+            <p class="hero-tagline">A smile you can hug.</p>
             <p class="hero-description">A peaceful place to meet, learn about, and fall in love with Southdown Babydoll sheep.</p>
             <div class="hero-actions">
-              <button class="button" type="button" disabled aria-describedby="review-availability">Book an Appointment <Icon name="arrow" /></button>
-              <button class="button button-outline" type="button" disabled aria-describedby="review-availability">Join the Lamb Waitlist <Icon name="arrow" /></button>
+              <a class="button" href="/contact/">Party Lambs! <Icon name="arrow" /></a>
+              <a class="button button-outline" href="/contact/">Available for Adoption <Icon name="arrow" /></a>
             </div>
-            <p id="review-availability" class="sr-only">Appointments and waitlist registration are not available yet.</p>
           </div>
-          <p class="hero-note">Small sheep. <span>Big hearts.</span></p>
         </div>
       </section>
       <section class="about" id="about" aria-labelledby="about-title">
@@ -37,10 +35,9 @@ const values = [
           <div class="about-copy">
             <p class="eyebrow">About Moonglade Meadows</p>
             <h2 id="about-title">A Closer Connection</h2>
-            <p>Moonglade Meadows is a small, family-run farm dedicated exclusively to Southdown Babydoll sheep. We raise our flock with thoughtful care, gentle handling, and a focus on health, temperament, and the heritage of this special breed. Our goal is to share the beauty and joy of Babydoll sheep through meaningful farm visits and educational experiences.</p>
-            <a class="button button-sage" href="#our-sheep">Learn More About Us <Icon name="arrow" /></a>
+            <p>Moonglade Meadows is a small, family-run farm specializing in Southdown Babydoll sheep. We raise our flock with thoughtful care, gentle handling, and a focus on health, temperament, and the heritage of this special breed. Our goal is to share the beauty and joy of Babydoll sheep through meaningful farm visits and educational experiences.</p>
           </div>
-          <div class="values" id="our-sheep" role="group" aria-label="How we care for our flock">
+          <div class="values" id="our-sheep" role="group" aria-label="What makes Moonglade Meadows special">
             {values.map(({ icon, title, text }) => <div class="value"><span class="value-icon"><Icon name={icon} /></span><h3>{title}</h3><p>{text}</p></div>)}
           </div>
         </div>

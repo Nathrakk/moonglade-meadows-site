@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Icon from '../components/Icon.astro';
+---
+<SiteLayout title="Contact | Moonglade Meadows" description="Get in touch with Moonglade Meadows about Southdown Babydoll sheep and farm visits.">
+  <div class="contact-header">
+    <SiteHeader />
+  </div>
+  <main id="main-content" class="contact-main shell" tabindex="-1">
+    <div class="contact-content">
+      <p class="eyebrow">Moonglade Meadows</p>
+      <h1>Contact Us</h1>
+      <p>Have questions about our flock or interested in arranging a visit? We’d love to hear from you. Please get in touch for more information about appointments and farm visits.</p>
+      <div class="contact-details">
+        <section class="contact-method" aria-labelledby="email-heading">
+          <h2 id="email-heading">Email</h2>
+          <a href="mailto:farm@moonglademeadows.com">farm@moonglademeadows.com</a>
+        </section>
+        <section class="contact-method" aria-labelledby="phone-heading">
+          <h2 id="phone-heading">Call or Text</h2>
+          <p><a href="tel:+19034130850">(903) 413-0850</a></p>
+          <p><a href="sms:+19034130850">Send a text message</a></p>
+        </section>
+      </div>
+      <aside class="contact-location" aria-label="Farm location">
+        <span class="contact-location-mark"><Icon name="location" /></span>
+        <div>
+          <p class="eyebrow">A little place in Oklahoma</p>
+          <p class="contact-location-name">Sulphur, Oklahoma</p>
+        </div>
+        <span class="contact-location-flourish" aria-hidden="true">✦</span>
+      </aside>
+    </div>
+  </main>
+</SiteLayout>

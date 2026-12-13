@@ -1,9 +1,20 @@
 ---
-interface Props { name: 'arrow' | 'leaf' | 'heart' | 'trees' | 'image' }
+interface Props { name: 'arrow' | 'leaf' | 'heart' | 'trees' | 'image' | 'location' | 'party' }
 const { name } = Astro.props;
 ---
 <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
   {name === 'image' && <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="24" height="22" rx="3" /><circle cx="11" cy="12" r="2" /><path d="m4 23 9-9 7 7 4-4 4 4" /></g>}
+  {name === 'location' && <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 1 1 20 0Z" /><circle cx="16" cy="13" r="3.5" /><path d="M5 29h22" opacity=".65" /></g>}
+  {name === 'party' && <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m5 28 13-15M5 28l7 2 15-10" />
+    <ellipse cx="23" cy="16" rx="3.2" ry="5.6" transform="rotate(-45 23 16)" />
+    <path d="m8 24 4 4m1-8 5 4" />
+    <path d="m16 8-1-3m6 2 1-4m4 7 3-2m-1 7 3-.5" />
+    <circle cx="10" cy="7" r="1.2" />
+    <circle cx="6" cy="17" r="1" />
+    <path d="m7 11 .8 1.8 1.8.7-1.8.8L7 16l-.8-1.7-1.7-.8 1.7-.7Z" />
+    <path d="m28 25 .9 1.8 1.8.8-1.8.8-.9 1.8-.8-1.8-1.8-.8 1.8-.8Z" />
+  </g>}
   {name === 'arrow' && <path d="M6 16h20m-7-7 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />}
   {name === 'leaf' && <path d="M16 29V17m0 6C7 22 4 17 4 9c9 1 13 5 12 14Zm0-6C15 9 20 4 28 3c0 9-4 14-12 14Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />}
   {name === 'heart' && <path d="M16 28 4 16C-3 7 8-1 16 8c8-9 19-1 12 8Z" fill="currentColor" />}

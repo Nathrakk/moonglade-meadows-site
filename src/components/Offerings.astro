@@ -13,6 +13,7 @@ const offerings = [
       <p class="eyebrow">What We Offer</p>
       <h2 id="offerings-title">Come Meet Our Flock</h2>
       <p>From relaxed farm visits to educational programs, we offer meaningful ways to connect with our Southdown Babydoll sheep.</p>
+      <p id="review-availability" class="sr-only">Online waitlist registration is not available yet.</p>
     </div>
     <div class="offering-cards">
       {offerings.map(({ title, text }) => <article class="offering-card">
@@ -23,7 +24,11 @@ const offerings = [
         <div class="card-body">
           <h3>{title}</h3>
           <p>{text}</p>
-          <button class="card-action" type="button" disabled aria-label={`${title} — not available yet`} aria-describedby="review-availability"><Icon name="arrow" /></button>
+          {title === 'Private Appointments' ? (
+            <a class="card-action card-action-link" href="/contact/" aria-label="Contact us about private appointments"><Icon name="arrow" /></a>
+          ) : (
+            <button class="card-action" type="button" disabled aria-label={`${title} — not available yet`} aria-describedby={title === 'Lamb Waitlist' ? 'review-availability' : undefined}><Icon name="arrow" /></button>
+          )}
         </div>
       </article>)}
     </div>
